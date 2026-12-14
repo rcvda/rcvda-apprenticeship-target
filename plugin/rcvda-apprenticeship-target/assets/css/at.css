@@ -1,0 +1,49 @@
+/* RCVDA Public Sector Apprenticeship Target dashboard. Single-face Atkinson Hyperlegible Next, DESIGN.md
+   fallbacks, five-colour Analysis Function palette. */
+.rcvda-at{
+  --n-ink: var(--wp--preset--color--contrast, #0e1f40);
+  --n-muted: var(--wp--preset--color--muted, #5a6b86);
+  --n-line: #d9e0ea;
+  --n-panel: #ffffff;
+  --af-blue: #12436d;
+  --af-orange: #f46a25;
+  --af-grey: #8492a8;
+  --n-target: #3d3d3d;
+  color: var(--n-ink);
+  font-family: "Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,Arial,sans-serif;
+  line-height: 1.4;
+}
+.rcvda-at *{box-sizing:border-box}
+.rcvda-at h1{font-size:24px;margin:0 0 4px}
+.rcvda-at .lede{color:var(--n-muted);font-size:14px;margin:0 0 14px}
+.rcvda-at .status{font-size:12px;color:var(--n-muted);border:1px solid var(--n-line);border-radius:10px;padding:8px 12px;margin:0 0 12px;background:var(--n-panel)}
+.rcvda-at .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:4px 0 14px}
+.rcvda-at .kpi{background:var(--n-panel);border:1px solid var(--n-line);border-radius:12px;padding:12px 15px}
+.rcvda-at .kpi .k{font-size:11px;color:var(--n-muted);text-transform:uppercase;letter-spacing:.04em}
+.rcvda-at .kpi .v{font-size:25px;font-weight:700;letter-spacing:-.02em;margin-top:3px}
+.rcvda-at .kpi .n{font-size:11.5px;color:var(--n-muted);margin-top:2px}
+.rcvda-at .panel{background:var(--n-panel);border:1px solid var(--n-line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.rcvda-at .panel h3{margin:0 0 2px;font-size:15px}
+.rcvda-at .panel .sub{color:var(--n-muted);font-size:12.5px;margin:0 0 10px;line-height:1.4}
+.rcvda-at .panel .src{font-size:11px;color:var(--n-muted);margin-top:14px;line-height:1.35;border-top:1px solid var(--n-line);padding-top:10px}
+.rcvda-at .src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.rcvda-at .chart{width:100%;height:auto;display:block}
+.rcvda-at .legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:9px;font-size:11.5px;color:var(--n-muted)}
+.rcvda-at .legend span{display:inline-flex;align-items:center;gap:6px}
+.rcvda-at .sw{display:inline-block;width:11px;height:11px;border-radius:2px}
+.rcvda-at .tablewrap{overflow-x:auto}
+.rcvda-at table{width:100%;min-width:720px;border-collapse:collapse;font-size:13px}
+.rcvda-at caption{text-align:left;font-weight:700;padding:0 0 8px}
+.rcvda-at th,.rcvda-at td{padding:7px 6px;border-bottom:1px solid var(--n-line);text-align:left;vertical-align:middle}
+.rcvda-at th{font-size:12px;color:var(--n-muted);font-weight:700}
+.rcvda-at td.num{text-align:right;white-space:nowrap}
+.rcvda-at .rag-green{color:#1b6e38;background:#e6f4ea;font-weight:700}
+.rcvda-at .rag-amber{color:#7a4f00;background:#fff4d6;font-weight:700}
+.rcvda-at .rag-red{color:#a3261f;background:#fde8e6;font-weight:700}
+.rcvda-at .rag-none{color:var(--af-grey);font-style:italic}
+.rcvda-at .of{display:block;font-size:11px;color:var(--n-muted);font-weight:400}
+.rcvda-at .none{color:var(--af-grey);font-style:italic}
+.rcvda-at tr.bench td,.rcvda-at tr.bench th{background:#f5f8fb}
+.rcvda-at ul.notes{margin:0;padding-left:18px;font-size:13px}
+.rcvda-at ul.notes li{margin-bottom:6px}
+.rcvda-at .err{color:var(--af-orange);font-weight:700}

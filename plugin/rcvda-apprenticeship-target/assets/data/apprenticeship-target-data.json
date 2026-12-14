@@ -1,0 +1,1195 @@
+{
+  "meta": {
+    "title": "Public sector apprenticeship target: Tees Valley anchor institutions",
+    "generated": "2026-12-13",
+    "release": "2021/22",
+    "source": "DfE, Apprenticeships and traineeships 2021/22 (Explore education statistics), underlying data for public sector target organisations",
+    "source_url": "https://explore-education-statistics.service.gov.uk/find-statistics/apprenticeships-and-traineeships/2021-22",
+    "target_pct": 2.3,
+    "target_period": "1 April 2017 to 31 March 2021 (cumulative); the 2021/22 target was a single year",
+    "years": [
+      "2017/18",
+      "2018/19",
+      "2019/20",
+      "2020/21",
+      "2021/22"
+    ],
+    "cumulative_label": "2017/18 to 2020/21",
+    "method": "New apprenticeship starts (including existing employees who started an apprenticeship) as a percentage of headcount at 31 March of the prior year. Matches DfE pct_target_inyr.",
+    "england_cumulative_2017_21": 1.7,
+    "england_pct_by_year": {
+      "2017/18": {
+        "pct": 1.4
+      },
+      "2018/19": {
+        "pct": 1.7
+      },
+      "2019/20": {
+        "pct": 1.8
+      },
+      "2020/21": {
+        "pct": 1.8
+      },
+      "2021/22": {
+        "pct": 1.8
+      }
+    },
+    "england_included": {
+      "2017/18": {
+        "starts": 45752,
+        "headcount": 3281639
+      },
+      "2018/19": {
+        "starts": 57436,
+        "headcount": 3316695
+      },
+      "2019/20": {
+        "starts": 59421,
+        "headcount": 3254957
+      },
+      "2020/21": {
+        "starts": 60757,
+        "headcount": 3401361
+      },
+      "2021/22": {
+        "starts": 62597,
+        "headcount": 3490010
+      }
+    },
+    "england_included_cumulative": {
+      "starts": 223366,
+      "headcount": 13254652
+    },
+    "tees_valley_starts_by_year": {
+      "2017/18": null,
+      "2018/19": 6660,
+      "2019/20": 5006,
+      "2020/21": 4842,
+      "2021/22": 6498
+    },
+    "tees_valley_starts_basis": "All apprenticeship starts delivered by providers in the Tees Valley area, all employers, from DfE's 2021/22 apprenticeship starts underlying data. Shows where training was delivered, not where apprentices are employed, so it is not a public-sector figure. The 2017/18 year is not in that file.",
+    "tees_valley_residence_starts_by_year": {
+      "2017/18": 6070,
+      "2018/19": 6281,
+      "2019/20": 4867,
+      "2020/21": 4677,
+      "2021/22": 5340
+    },
+    "tees_valley_residence_period_total": 21895,
+    "tees_valley_residence_basis": "Apprenticeship starts by learner's home (residence) in the five Tees Valley boroughs. 2017/18 from DfE FE data library (apprenticeship starts since May 2010, LA table). 2018/19 to 2021/22 from DfE apprenticeship starts underlying data 2021/22. The 2019/20 value is taken from the 2021/22 release because the FE library figure was reported to date. 2018/19 agrees across the two sources to within one start.",
+    "school_trusts_basis": "Academy trusts with at least one open school in the five Tees Valley councils, from the Tees Valley school list (September 2026) matched by Companies House number to the GIAS academy membership file (August 2026). Classification uses trust-wide school locations. A trust with schools outside Tees Valley is not a Tees figure."
+  },
+  "organisations": [
+    {
+      "id": "MID",
+      "name": "Middlesbrough Council",
+      "sector": "Local authority",
+      "dfe_name": "Middlesbrough Council",
+      "by_year": {
+        "2017/18": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 3189,
+          "starts": 104,
+          "headcount_end": 3374,
+          "pct": 3.3
+        },
+        "2018/19": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 3374,
+          "starts": 101,
+          "headcount_end": 3395,
+          "pct": 3.0
+        },
+        "2019/20": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 3395,
+          "starts": 65,
+          "headcount_end": 3297,
+          "pct": 1.9
+        },
+        "2020/21": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 3297,
+          "starts": 76,
+          "headcount_end": 3230,
+          "pct": 2.3
+        },
+        "2021/22": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 3230,
+          "starts": 74,
+          "headcount_end": 3200,
+          "pct": 2.3
+        }
+      },
+      "cumulative_2017_21": 2.6,
+      "notes": [
+        "DfE records zero new employee starts for 2019/20 to 2021/22. Apprenticeship starts and percentages are unaffected; the council is being asked to check."
+      ],
+      "cumulative_starts": 346,
+      "cumulative_headcount": 13255
+    },
+    {
+      "id": "RED",
+      "name": "Redcar & Cleveland Borough Council",
+      "sector": "Local authority",
+      "dfe_name": "Redcar and Cleveland Borough Council",
+      "by_year": {
+        "2017/18": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 3153,
+          "starts": 90,
+          "headcount_end": 3193,
+          "pct": 2.9
+        },
+        "2018/19": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 3193,
+          "starts": 102,
+          "headcount_end": 2409,
+          "pct": 3.2
+        },
+        "2019/20": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 2409,
+          "starts": 74,
+          "headcount_end": 2331,
+          "pct": 3.1
+        },
+        "2020/21": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 2331,
+          "starts": 58,
+          "headcount_end": 2354,
+          "pct": 2.5
+        },
+        "2021/22": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 2354,
+          "starts": 60,
+          "headcount_end": 2354,
+          "pct": 2.5
+        }
+      },
+      "cumulative_2017_21": 2.9,
+      "notes": [],
+      "cumulative_starts": 324,
+      "cumulative_headcount": 11086
+    },
+    {
+      "id": "STO",
+      "name": "Stockton-on-Tees Borough Council",
+      "sector": "Local authority",
+      "dfe_name": "Stockton-on-Tees Borough Council",
+      "by_year": {
+        "2017/18": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 5060,
+          "starts": 59,
+          "headcount_end": 4761,
+          "pct": 1.2
+        },
+        "2018/19": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 4761,
+          "starts": 69,
+          "headcount_end": 4678,
+          "pct": 1.4
+        },
+        "2019/20": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 4678,
+          "starts": 85,
+          "headcount_end": 4492,
+          "pct": 1.8
+        },
+        "2020/21": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 4492,
+          "starts": 42,
+          "headcount_end": 4410,
+          "pct": 0.9
+        },
+        "2021/22": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 4410,
+          "starts": 112,
+          "headcount_end": 4487,
+          "pct": 2.5
+        }
+      },
+      "cumulative_2017_21": 1.3,
+      "notes": [],
+      "cumulative_starts": 255,
+      "cumulative_headcount": 18991
+    },
+    {
+      "id": "DAR",
+      "name": "Darlington Borough Council",
+      "sector": "Local authority",
+      "dfe_name": "darlington borough council",
+      "by_year": {
+        "2017/18": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 1856,
+          "starts": 50,
+          "headcount_end": 1862,
+          "pct": 2.7
+        },
+        "2018/19": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 1862,
+          "starts": 42,
+          "headcount_end": 1899,
+          "pct": 2.3
+        },
+        "2019/20": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 1899,
+          "starts": 53,
+          "headcount_end": 1956,
+          "pct": 2.8
+        },
+        "2020/21": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 1956,
+          "starts": 30,
+          "headcount_end": 2147,
+          "pct": 1.5
+        },
+        "2021/22": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 2147,
+          "starts": 20,
+          "headcount_end": 2119,
+          "pct": 0.9
+        }
+      },
+      "cumulative_2017_21": 2.3,
+      "notes": [],
+      "cumulative_starts": 175,
+      "cumulative_headcount": 7573
+    },
+    {
+      "id": "HAR",
+      "name": "Hartlepool Borough Council",
+      "sector": "Local authority",
+      "dfe_name": "Hartlepool Borough Council",
+      "by_year": {
+        "2017/18": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 2768,
+          "starts": 41,
+          "headcount_end": 2809,
+          "pct": 1.5
+        },
+        "2018/19": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 2775,
+          "starts": 67,
+          "headcount_end": 2757,
+          "pct": 2.4
+        },
+        "2019/20": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 2757,
+          "starts": 75,
+          "headcount_end": 2669,
+          "pct": 2.7
+        },
+        "2020/21": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 2669,
+          "starts": 50,
+          "headcount_end": 2959,
+          "pct": 1.9
+        },
+        "2021/22": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 2959,
+          "starts": 36,
+          "headcount_end": 2873,
+          "pct": 1.2
+        }
+      },
+      "cumulative_2017_21": 2.1,
+      "notes": [],
+      "cumulative_starts": 233,
+      "cumulative_headcount": 10969
+    },
+    {
+      "id": "STH",
+      "name": "South Tees Hospitals NHS Foundation Trust",
+      "sector": "NHS",
+      "dfe_name": "SOUTH TEES HOSPITALS NHS FOUNDATION TRUST",
+      "by_year": {
+        "2017/18": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 8787,
+          "starts": 217,
+          "headcount_end": 8691,
+          "pct": 2.5
+        },
+        "2018/19": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 8691,
+          "starts": 133,
+          "headcount_end": 8655,
+          "pct": 1.5
+        },
+        "2019/20": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 8655,
+          "starts": 199,
+          "headcount_end": 8851,
+          "pct": 2.3
+        },
+        "2020/21": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 8851,
+          "starts": 205,
+          "headcount_end": 9436,
+          "pct": 2.3
+        },
+        "2021/22": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 9436,
+          "starts": 184,
+          "headcount_end": 9940,
+          "pct": 1.9
+        }
+      },
+      "cumulative_2017_21": 2.2,
+      "notes": [],
+      "cumulative_starts": 754,
+      "cumulative_headcount": 34984
+    },
+    {
+      "id": "NTH",
+      "name": "North Tees and Hartlepool NHS Foundation Trust",
+      "sector": "NHS",
+      "dfe_name": "North Tees and Hartlepool NHS Foundation Trust",
+      "by_year": {
+        "2017/18": {
+          "in_dfe": true,
+          "dfe_status": "Not included",
+          "headcount_prior": 104,
+          "starts": 60,
+          "headcount_end": 104,
+          "pct": null
+        },
+        "2018/19": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 5008,
+          "starts": 105,
+          "headcount_end": 4807,
+          "pct": 2.1
+        },
+        "2019/20": {
+          "in_dfe": false
+        },
+        "2020/21": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 5008,
+          "starts": 88,
+          "headcount_end": 5236,
+          "pct": 1.8
+        },
+        "2021/22": {
+          "in_dfe": false
+        }
+      },
+      "cumulative_2017_21": 1.9,
+      "notes": [
+        "DfE excluded the 2017/18 return (headcount of 104 looks partial).",
+        "No rows for 2019/20 or 2021/22 in the DfE data. A follow-up asking DfE to confirm these is awaiting a reply."
+      ],
+      "cumulative_starts": 193,
+      "cumulative_headcount": 10016
+    },
+    {
+      "id": "TEW",
+      "name": "Tees Esk and Wear Valleys NHS Foundation Trust",
+      "sector": "NHS",
+      "dfe_name": "Tees Esk and Wear Valleys NHS Foundation Trust",
+      "by_year": {
+        "2017/18": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 5883,
+          "starts": 182,
+          "headcount_end": 6018,
+          "pct": 3.1
+        },
+        "2018/19": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 6018,
+          "starts": 103,
+          "headcount_end": 6894,
+          "pct": 1.7
+        },
+        "2019/20": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 6851,
+          "starts": 119,
+          "headcount_end": 7081,
+          "pct": 1.7
+        },
+        "2020/21": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 6745,
+          "starts": 262,
+          "headcount_end": 7391,
+          "pct": 3.9
+        },
+        "2021/22": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 7576,
+          "starts": 175,
+          "headcount_end": 7788,
+          "pct": 2.3
+        }
+      },
+      "cumulative_2017_21": 2.6,
+      "notes": [],
+      "cumulative_starts": 666,
+      "cumulative_headcount": 25497
+    },
+    {
+      "id": "TVCA",
+      "name": "Tees Valley Combined Authority",
+      "sector": "Combined authority",
+      "dfe_name": null,
+      "by_year": {
+        "2017/18": {
+          "in_dfe": false
+        },
+        "2018/19": {
+          "in_dfe": false
+        },
+        "2019/20": {
+          "in_dfe": false
+        },
+        "2020/21": {
+          "in_dfe": false
+        },
+        "2021/22": {
+          "in_dfe": false
+        }
+      },
+      "cumulative_2017_21": null,
+      "notes": [
+        "Not in the DfE underlying data for any year. No figures are shown or estimated. Figures are being sought directly; none received yet."
+      ],
+      "cumulative_starts": null,
+      "cumulative_headcount": null
+    },
+    {
+      "id": "TSU",
+      "name": "Teesside University",
+      "sector": "University",
+      "dfe_name": null,
+      "by_year": {
+        "2017/18": {
+          "in_dfe": false
+        },
+        "2018/19": {
+          "in_dfe": false
+        },
+        "2019/20": {
+          "in_dfe": false
+        },
+        "2020/21": {
+          "in_dfe": false
+        },
+        "2021/22": {
+          "in_dfe": false
+        }
+      },
+      "cumulative_2017_21": null,
+      "notes": [
+        "Not in the DfE underlying data for any year. No figures are shown or estimated. Figures are being sought directly; none received yet."
+      ],
+      "cumulative_starts": null,
+      "cumulative_headcount": null
+    },
+    {
+      "id": "CFA",
+      "name": "Cleveland Fire Authority",
+      "sector": "Fire and rescue",
+      "dfe_name": "CLEVELAND FIRE AUTHORITY",
+      "by_year": {
+        "2017/18": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 556,
+          "starts": 10,
+          "headcount_end": 540,
+          "pct": 1.8
+        },
+        "2018/19": {
+          "in_dfe": false,
+          "dfe_status": "Not in DfE file"
+        },
+        "2019/20": {
+          "in_dfe": false,
+          "dfe_status": "Not in DfE file"
+        },
+        "2020/21": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 551,
+          "starts": 28,
+          "headcount_end": 538,
+          "pct": 5.1
+        },
+        "2021/22": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 538,
+          "starts": 18,
+          "headcount_end": 546,
+          "pct": 3.3
+        }
+      },
+      "cumulative_2017_21": 3.4,
+      "notes": [
+        "The 2018/19 and 2019/20 rows are not in the DfE underlying data. The 2017–21 cumulative rate (3.4%) is as recorded by DfE."
+      ],
+      "cumulative_starts": 38,
+      "cumulative_headcount": 1107
+    },
+    {
+      "id": "CPO",
+      "name": "Cleveland Police",
+      "sector": "Police",
+      "dfe_name": "Cleveland Police",
+      "by_year": {
+        "2017/18": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 1743,
+          "starts": 1,
+          "headcount_end": 1746,
+          "pct": 0.1
+        },
+        "2018/19": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 1746,
+          "starts": 1,
+          "headcount_end": 1721,
+          "pct": 0.1
+        },
+        "2019/20": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 1198,
+          "starts": 5,
+          "headcount_end": 1198,
+          "pct": 0.4
+        },
+        "2020/21": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 2228,
+          "starts": 94,
+          "headcount_end": 2372,
+          "pct": 4.2
+        },
+        "2021/22": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 2372,
+          "starts": 115,
+          "headcount_end": 2407,
+          "pct": 4.8
+        }
+      },
+      "cumulative_2017_21": 1.5,
+      "notes": [
+        "Headcount at 31 March 2019 is recorded as 1,198, against 1,721 a year earlier and 2,228 a year later. Figures are as published by DfE; the break should be checked with the force before it is relied on."
+      ],
+      "cumulative_starts": 101,
+      "cumulative_headcount": 6915
+    },
+    {
+      "id": "SCG",
+      "name": "NHS South Tees CCG",
+      "sector": "NHS (clinical commissioning group)",
+      "dfe_name": null,
+      "by_year": {
+        "2017/18": {
+          "in_dfe": false,
+          "dfe_status": "Not in DfE file"
+        },
+        "2018/19": {
+          "in_dfe": false,
+          "dfe_status": "Not in DfE file"
+        },
+        "2019/20": {
+          "in_dfe": false,
+          "dfe_status": "Not in DfE file"
+        },
+        "2020/21": {
+          "in_dfe": false,
+          "dfe_status": "Not in DfE file"
+        },
+        "2021/22": {
+          "in_dfe": false,
+          "dfe_status": "Not in DfE file"
+        }
+      },
+      "cumulative_2017_21": null,
+      "notes": [
+        "Listed in the 2018 indicative list of bodies in scope, but has no rows in the 2021/22 DfE underlying data. CCGs were replaced by integrated care boards in 2022. Figures are being sought; none received yet."
+      ],
+      "cumulative_starts": null,
+      "cumulative_headcount": null
+    },
+    {
+      "id": "CDF",
+      "name": "County Durham and Darlington Fire and Rescue Service",
+      "sector": "Fire and rescue",
+      "dfe_name": "County Durham and Darlington Fire and Rescue Service",
+      "by_year": {
+        "2017/18": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 576,
+          "starts": 19,
+          "headcount_end": 585,
+          "pct": 3.3
+        },
+        "2018/19": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 585,
+          "starts": 27,
+          "headcount_end": 573,
+          "pct": 4.6
+        },
+        "2019/20": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 573,
+          "starts": 55,
+          "headcount_end": 576,
+          "pct": 9.6
+        },
+        "2020/21": {
+          "in_dfe": false,
+          "dfe_status": "Not in DfE file"
+        },
+        "2021/22": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 491,
+          "starts": 16,
+          "headcount_end": 517,
+          "pct": 3.3
+        }
+      },
+      "cumulative_2017_21": null,
+      "notes": [
+        "Serves Darlington; headquartered in County Durham.",
+        "The 2020/21 row is not in the DfE underlying data, so a 2017–21 cumulative rate cannot be calculated. DfE's cumulative rate to 2019/20 is 5.8%."
+      ],
+      "cumulative_starts": null,
+      "cumulative_headcount": null
+    },
+    {
+      "id": "CDN",
+      "name": "County Durham and Darlington NHS Foundation Trust",
+      "sector": "NHS",
+      "dfe_name": "County Durham and Darlington NHS Foundation Trust",
+      "by_year": {
+        "2017/18": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 7278,
+          "starts": 143,
+          "headcount_end": 6637,
+          "pct": 2.0
+        },
+        "2018/19": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 7231,
+          "starts": 142,
+          "headcount_end": 7154,
+          "pct": 2.0
+        },
+        "2019/20": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 7106,
+          "starts": 182,
+          "headcount_end": 7096,
+          "pct": 2.6
+        },
+        "2020/21": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 7204,
+          "starts": 122,
+          "headcount_end": 7451,
+          "pct": 1.7
+        },
+        "2021/22": {
+          "in_dfe": true,
+          "dfe_status": "Included",
+          "headcount_prior": 7451,
+          "starts": 230,
+          "headcount_end": 7603,
+          "pct": 3.1
+        }
+      },
+      "cumulative_2017_21": 2.0,
+      "notes": [
+        "Serves Darlington; headquartered in County Durham."
+      ],
+      "cumulative_starts": 589,
+      "cumulative_headcount": 28819
+    }
+  ],
+  "notes": [
+    "Single-year figures show progress; the 2.3% target applies to the cumulative rate for 2017 to 2021.",
+    "Five bodies were added after a sense-check against the 2018 list of bodies in scope: Cleveland Fire Authority, Cleveland Police, NHS South Tees CCG, and the two bodies that serve Darlington. Maintained schools are counted within their local authority's return. Academy trusts are reported separately and are not yet included.",
+    "Tees Valley Combined Authority and Teesside University are not in the DfE data.",
+    "Later years (2022/23 onwards) are being requested under the Freedom of Information Act 2000 and will be added when received."
+  ],
+  "requests": [
+    {
+      "body": "Department for Education",
+      "subject": "Organisation-level apprenticeship target rows, 2019/20 to 2021/22, and the gaps in the 2021/22 file",
+      "status": "Initial request answered by pointing to the 2021/22 underlying file. Follow-up sent December 2026 asking for the missing rows; awaiting reply.",
+      "expected": "Mid-January 2027"
+    }
+  ],
+  "school_trusts": [
+    {
+      "name": "Galileo Multi Academy Trust",
+      "companies_house": "10700526",
+      "tees_open_schools": 10,
+      "open_outside_tees": 0,
+      "closed_outside_tees": 0,
+      "classification": "Tees Valley only",
+      "dfe_status": "In DfE 2021/22 file"
+    },
+    {
+      "name": "The Legacy Learning Trust",
+      "companies_house": "11281425",
+      "tees_open_schools": 7,
+      "open_outside_tees": 0,
+      "closed_outside_tees": 0,
+      "classification": "Tees Valley only",
+      "dfe_status": "In DfE 2021/22 file"
+    },
+    {
+      "name": "Ironstone Academy Trust",
+      "companies_house": "09040348",
+      "tees_open_schools": 6,
+      "open_outside_tees": 0,
+      "closed_outside_tees": 0,
+      "classification": "Tees Valley only",
+      "dfe_status": "In DfE 2021/22 file"
+    },
+    {
+      "name": "Northern Arch Learning Partnership",
+      "companies_house": "07533271",
+      "tees_open_schools": 6,
+      "open_outside_tees": 0,
+      "closed_outside_tees": 0,
+      "classification": "Tees Valley only",
+      "dfe_status": "Not in DfE 2021/22 file"
+    },
+    {
+      "name": "Prince Regent Street Trust",
+      "companies_house": "11474011",
+      "tees_open_schools": 6,
+      "open_outside_tees": 0,
+      "closed_outside_tees": 0,
+      "classification": "Tees Valley only",
+      "dfe_status": "Not in DfE 2021/22 file"
+    },
+    {
+      "name": "Tees Valley Education",
+      "companies_house": "09630999",
+      "tees_open_schools": 5,
+      "open_outside_tees": 0,
+      "closed_outside_tees": 0,
+      "classification": "Tees Valley only",
+      "dfe_status": "Not in DfE 2021/22 file"
+    },
+    {
+      "name": "Steel River Academy Trust",
+      "companies_house": "12109048",
+      "tees_open_schools": 4,
+      "open_outside_tees": 0,
+      "closed_outside_tees": 0,
+      "classification": "Tees Valley only",
+      "dfe_status": "Not in DfE 2021/22 file"
+    },
+    {
+      "name": "Atomix Educational Trust",
+      "companies_house": "10743632",
+      "tees_open_schools": 3,
+      "open_outside_tees": 0,
+      "closed_outside_tees": 0,
+      "classification": "Tees Valley only",
+      "dfe_status": "Not in DfE 2021/22 file"
+    },
+    {
+      "name": "Hartlepool Aspire Trust",
+      "companies_house": "08604037",
+      "tees_open_schools": 1,
+      "open_outside_tees": 0,
+      "closed_outside_tees": 0,
+      "classification": "Tees Valley only",
+      "dfe_status": "Not in DfE 2021/22 file"
+    },
+    {
+      "name": "Kilton Thorpe Specialist Academy",
+      "companies_house": "08299166",
+      "tees_open_schools": 1,
+      "open_outside_tees": 0,
+      "closed_outside_tees": 0,
+      "classification": "Tees Valley only",
+      "dfe_status": "Not in DfE 2021/22 file"
+    },
+    {
+      "name": "Our Children 1st",
+      "companies_house": "10631500",
+      "tees_open_schools": 1,
+      "open_outside_tees": 0,
+      "closed_outside_tees": 0,
+      "classification": "Tees Valley only",
+      "dfe_status": "Not in DfE 2021/22 file"
+    },
+    {
+      "name": "Skelton Primary School",
+      "companies_house": "08693259",
+      "tees_open_schools": 1,
+      "open_outside_tees": 0,
+      "closed_outside_tees": 0,
+      "classification": "Tees Valley only",
+      "dfe_status": "Not in DfE 2021/22 file"
+    },
+    {
+      "name": "The Education Village Academy Trust",
+      "companies_house": "07748248",
+      "tees_open_schools": 7,
+      "open_outside_tees": 0,
+      "closed_outside_tees": 0,
+      "classification": "Tees Valley now; past schools outside Tees Valley",
+      "dfe_status": "In DfE 2021/22 file"
+    },
+    {
+      "name": "Endeavour Academies Trust",
+      "companies_house": "02236171",
+      "tees_open_schools": 1,
+      "open_outside_tees": 0,
+      "closed_outside_tees": 0,
+      "classification": "Tees Valley now; past schools outside Tees Valley",
+      "dfe_status": "In DfE 2021/22 file"
+    },
+    {
+      "name": "Nicholas Postgate Catholic Academy Trust",
+      "companies_house": "09203984",
+      "tees_open_schools": 25,
+      "open_outside_tees": 13,
+      "closed_outside_tees": 0,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "In DfE 2021/22 file"
+    },
+    {
+      "name": "Bishop Hogarth Catholic Education Trust",
+      "companies_house": "07808732",
+      "tees_open_schools": 23,
+      "open_outside_tees": 12,
+      "closed_outside_tees": 0,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "In DfE 2021/22 file"
+    },
+    {
+      "name": "Lingfield Education Trust",
+      "companies_house": "08027885",
+      "tees_open_schools": 21,
+      "open_outside_tees": 4,
+      "closed_outside_tees": 0,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "In DfE 2021/22 file"
+    },
+    {
+      "name": "Spark Education Trust",
+      "companies_house": "10249712",
+      "tees_open_schools": 15,
+      "open_outside_tees": 1,
+      "closed_outside_tees": 0,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "Not in DfE 2021/22 file"
+    },
+    {
+      "name": "Northern Education Trust",
+      "companies_house": "07189647",
+      "tees_open_schools": 11,
+      "open_outside_tees": 20,
+      "closed_outside_tees": 2,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "In DfE 2021/22 file"
+    },
+    {
+      "name": "Durham And Newcastle Diocesan Learning Trust",
+      "companies_house": "10847279",
+      "tees_open_schools": 10,
+      "open_outside_tees": 12,
+      "closed_outside_tees": 0,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "In DfE 2021/22 file"
+    },
+    {
+      "name": "Ad Astra Academy Trust",
+      "companies_house": "09308398",
+      "tees_open_schools": 8,
+      "open_outside_tees": 2,
+      "closed_outside_tees": 0,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "In DfE 2021/22 file"
+    },
+    {
+      "name": "Northern Lights Learning Trust",
+      "companies_house": "07909140",
+      "tees_open_schools": 8,
+      "open_outside_tees": 4,
+      "closed_outside_tees": 0,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "Not in DfE 2021/22 file"
+    },
+    {
+      "name": "Outwood Grange Academies Trust",
+      "companies_house": "06995649",
+      "tees_open_schools": 7,
+      "open_outside_tees": 33,
+      "closed_outside_tees": 3,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "In DfE 2021/22 file"
+    },
+    {
+      "name": "The Enquire Learning Trust",
+      "companies_house": "08056907",
+      "tees_open_schools": 7,
+      "open_outside_tees": 27,
+      "closed_outside_tees": 0,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "In DfE 2021/22 file"
+    },
+    {
+      "name": "Extol Academy Trust",
+      "companies_house": "08561360",
+      "tees_open_schools": 6,
+      "open_outside_tees": 2,
+      "closed_outside_tees": 0,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "Not in DfE 2021/22 file"
+    },
+    {
+      "name": "Horizons Specialist Academy Trust",
+      "companies_house": "08608287",
+      "tees_open_schools": 6,
+      "open_outside_tees": 2,
+      "closed_outside_tees": 0,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "In DfE 2021/22 file"
+    },
+    {
+      "name": "Melrose Learning Trust",
+      "companies_house": "09012630",
+      "tees_open_schools": 6,
+      "open_outside_tees": 6,
+      "closed_outside_tees": 0,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "Not in DfE 2021/22 file"
+    },
+    {
+      "name": "River Tees Multi-academy Trust",
+      "companies_house": "09861442",
+      "tees_open_schools": 4,
+      "open_outside_tees": 1,
+      "closed_outside_tees": 0,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "Not in DfE 2021/22 file"
+    },
+    {
+      "name": "Eden Academy Trust Limited",
+      "companies_house": "08561049",
+      "tees_open_schools": 3,
+      "open_outside_tees": 2,
+      "closed_outside_tees": 0,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "Not in DfE 2021/22 file"
+    },
+    {
+      "name": "Lift Schools",
+      "companies_house": "06625091",
+      "tees_open_schools": 3,
+      "open_outside_tees": 66,
+      "closed_outside_tees": 11,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "Not in DfE 2021/22 file"
+    },
+    {
+      "name": "Advance Learning Partnership",
+      "companies_house": "07928558",
+      "tees_open_schools": 2,
+      "open_outside_tees": 21,
+      "closed_outside_tees": 0,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "In DfE 2021/22 file"
+    },
+    {
+      "name": "Dales Academies Trust",
+      "companies_house": "08372064",
+      "tees_open_schools": 2,
+      "open_outside_tees": 12,
+      "closed_outside_tees": 1,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "In DfE 2021/22 file"
+    },
+    {
+      "name": "One Excellence Multi Academy Trust",
+      "companies_house": "10817580",
+      "tees_open_schools": 2,
+      "open_outside_tees": 2,
+      "closed_outside_tees": 0,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "Not in DfE 2021/22 file"
+    },
+    {
+      "name": "ARETÉ Learning Trust",
+      "companies_house": "09471240",
+      "tees_open_schools": 1,
+      "open_outside_tees": 10,
+      "closed_outside_tees": 0,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "Not in DfE 2021/22 file"
+    },
+    {
+      "name": "Consilium Academies",
+      "companies_house": "09495671",
+      "tees_open_schools": 1,
+      "open_outside_tees": 7,
+      "closed_outside_tees": 1,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "In DfE 2021/22 file"
+    },
+    {
+      "name": "Delta Academies Trust",
+      "companies_house": "07386086",
+      "tees_open_schools": 1,
+      "open_outside_tees": 64,
+      "closed_outside_tees": 5,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "In DfE 2021/22 file"
+    },
+    {
+      "name": "Emmanuel Schools Foundation",
+      "companies_house": "04464331",
+      "tees_open_schools": 1,
+      "open_outside_tees": 4,
+      "closed_outside_tees": 0,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "In DfE 2021/22 file"
+    },
+    {
+      "name": "Iris Learning Trust",
+      "companies_house": "10799237",
+      "tees_open_schools": 1,
+      "open_outside_tees": 2,
+      "closed_outside_tees": 0,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "Not in DfE 2021/22 file"
+    },
+    {
+      "name": "Neat Academy Trust",
+      "companies_house": "10561094",
+      "tees_open_schools": 1,
+      "open_outside_tees": 7,
+      "closed_outside_tees": 0,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "In DfE 2021/22 file"
+    },
+    {
+      "name": "North East Learning Trust",
+      "companies_house": "07492165",
+      "tees_open_schools": 1,
+      "open_outside_tees": 13,
+      "closed_outside_tees": 1,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "In DfE 2021/22 file"
+    },
+    {
+      "name": "The Ascent Academies' Trust",
+      "companies_house": "08098007",
+      "tees_open_schools": 1,
+      "open_outside_tees": 5,
+      "closed_outside_tees": 3,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "In DfE 2021/22 file"
+    },
+    {
+      "name": "Woodard Academies Trust",
+      "companies_house": "06415729",
+      "tees_open_schools": 1,
+      "open_outside_tees": 7,
+      "closed_outside_tees": 0,
+      "classification": "Wider footprint (open outside Tees Valley)",
+      "dfe_status": "In DfE 2021/22 file"
+    },
+    {
+      "name": "Make It Different",
+      "companies_house": "12230116",
+      "tees_open_schools": 1,
+      "open_outside_tees": 0,
+      "closed_outside_tees": 0,
+      "classification": "Tees Valley only",
+      "dfe_status": "Not in DfE 2021/22 file"
+    }
+  ]
+}
