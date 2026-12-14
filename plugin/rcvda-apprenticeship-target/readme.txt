@@ -2,7 +2,7 @@
 Contributors: RCVDA
 Requires at least: 6.0
 Tested up to: 6.6
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 
 A living dashboard of public sector apprenticeship target achievement for fifteen Tees Valley public bodies, with Tees Valley academy trusts and apprenticeship starts.
@@ -23,6 +23,9 @@ jsDelivr CDN, with a bundled copy inside the plugin as an automatic fallback. No
 [rcvda_apprenticeship_target title="none"]      — suppress the masthead heading
 
 == Changelog ==
+
+= 0.1.1 =
+Fix: rate-by-year chart — the nine-bodies line is now Analysis Function dark pink instead of brand yellow (low-contrast as a thin line on white); the "Target 2.3%" label no longer overlaps the end-of-line labels.
 
 = 0.1.0 =
 Initial release. KPI tiles; cumulative 2017–21 chart with hover figures; merged year-by-year table coloured green, amber and red, with starts and headcount; rate-by-year chart for nine bodies with a return in every year; Tees Valley starts by delivery and residence; school trusts table; requests and notes. Read live from rcvda/tees-valley-public-sector-apprenticeship-target with a bundled fallback.

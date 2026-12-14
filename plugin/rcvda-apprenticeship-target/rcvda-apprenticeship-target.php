@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       RCVDA Public Sector Apprenticeship Target
  * Description:       Living dashboard of public sector apprenticeship target achievement for ten Tees Valley anchor institutions, via the [rcvda_apprenticeship_target] shortcode. KPI tiles, hand-built SVG charts against the 2.3% target, a year-by-year table and England benchmarks, read live from the public open-data repo over the jsDelivr CDN with automatic fallback to a bundled copy. Data lives in rcvda/tees-valley-public-sector-apprenticeship-target.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Author:            RCVDA
  * License:           GPL-2.0-or-later
  * Text Domain:       rcvda-apprenticeship-target
@@ -13,7 +13,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'RCVDA_AT_VER', '0.1.0' );
+define( 'RCVDA_AT_VER', '0.1.1' );
 define( 'RCVDA_AT_URL', plugin_dir_url( __FILE__ ) );
 define( 'RCVDA_AT_DIR', plugin_dir_path( __FILE__ ) );
 

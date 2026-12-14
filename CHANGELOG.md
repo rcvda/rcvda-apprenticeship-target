@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Rate-by-year chart: the nine-bodies line is now Analysis Function dark pink (#801650) instead of brand yellow, which was low-contrast as a thin line on white (DESIGN.md §212).
+- Rate-by-year chart: the "Target 2.3%" label no longer overlaps the end-of-line value labels.
+
 ## 0.1.0
 
 Initial release. Shortcode `[rcvda_apprenticeship_target]` renders:

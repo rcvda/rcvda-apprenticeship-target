@@ -4,7 +4,7 @@
 (function(){
 "use strict";
 var NS="http://www.w3.org/2000/svg";
-var C={res:"#5A6BA8",tees:"#2A3B72",ident:"#f29f05",blue:"#12436d",green:"#2e8b57",amber:"#f0a500",red:"#d64541",none:"#8492a8",eng:"#8492a8",target:"#3d3d3d",ink:"#0e1f40",muted:"#5a6b86",line:"#d9e0ea"};
+var C={res:"#5A6BA8",tees:"#2A3B72",ident:"#f29f05",blue:"#12436d",afpink:"#801650",green:"#2e8b57",amber:"#f0a500",red:"#d64541",none:"#8492a8",eng:"#8492a8",target:"#3d3d3d",ink:"#0e1f40",muted:"#5a6b86",line:"#d9e0ea"};
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function yearOk(r){return !!r&&r.dfe_status!=="Not included"&&r.starts!=null&&r.headcount_prior!=null;}
@@ -118,7 +118,7 @@ function rateChart(D){
   svg.appendChild(el("line",{x1:L,x2:L,y1:T,y2:T+ph,stroke:C.line}));
   svg.appendChild(el("line",{x1:L,x2:L+pw,y1:T+ph,y2:T+ph,stroke:C.line}));
   svg.appendChild(el("line",{x1:L,x2:L+pw,y1:Y(tgt),y2:Y(tgt),stroke:C.target,"stroke-width":"1.5","stroke-dasharray":"5 4"}));
-  var tl=el("text",{x:L+pw+6,y:Y(tgt)+4,"font-size":"11",fill:C.ink});tl.textContent="Target 2.3%";svg.appendChild(tl);
+  var tl=el("text",{x:L+4,y:Y(tgt)-5,"font-size":"11",fill:C.ink});tl.textContent="Target 2.3%";svg.appendChild(tl);
   function line(vals,col,label,tips){
     var pts=[];
     vals.forEach(function(v,i){if(v!=null)pts.push(X(i).toFixed(1)+","+Y(v).toFixed(1));});
@@ -131,7 +131,7 @@ function rateChart(D){
     if(last!=null){var lt=el("text",{x:X(last)+8,y:Y(vals[last])+4,"font-size":"12","font-weight":"700",fill:C.ink});lt.textContent=label+" "+fmt(vals[last]);svg.appendChild(lt);}
   }
   line(en,C.eng,"England",enTips);
-  line(id,C.ident,"Nine bodies",idTips);
+  line(id,C.afpink,"Nine bodies",idTips);
   years.forEach(function(y,i){var tx=el("text",{x:X(i),y:T+ph+18,"text-anchor":"middle","font-size":"11",fill:C.ink});tx.textContent=y;svg.appendChild(tx);});
   return svg;
 }
@@ -165,7 +165,7 @@ function render(host,D){
   out+='<div class="kpis">'+kpi("Bodies with DfE figures",withData+' of '+D.organisations.length,"anchor institutions in the DfE data")+kpi("At or above 2.3%, 2017–21",met+' of '+cum.length,"bodies with a cumulative rate")+kpi("England, 2017–21",fmt(D.meta.england_cumulative_2017_21),"all public bodies in scope")+kpi("New starts, 2017–21",num(ct.s),ct.n+" identified bodies with DfE period figures (not a Tees total)")+'</div>';
   out+='<div class="panel"><h3>Cumulative rate, 2017–21</h3><p class="sub">DfE’s rate for the target period, 1 April 2017 to 31 March 2021, against the 2.3% target.</p><div class="chart-host">'+'</div><div class="legend"><span><i class="sw" style="background:'+C.green+'"></i>green: at or above 2.3%</span><span><i class="sw" style="background:'+C.amber+'"></i>amber: below 2.3%, at or above England</span><span><i class="sw" style="background:'+C.red+'"></i>red: below England</span><span><i class="sw" style="background:'+C.eng+'"></i>England</span></div><p class="src">Source: <a href="'+esc(D.meta.source_url)+'" target="_blank" rel="noopener">DfE, Apprenticeships and traineeships 2021/22</a>.</p></div>';
   out+='<div class="panel"><h3>Year by year</h3><p class="sub">'+esc(D.meta.method)+' Cells are coloured green, amber or red by the same rule as the chart, using the England rate for the same year (or for 2017–21 in the cumulative column).</p><div class="tablewrap">'+table(D)+'</div><p class="src">Source: DfE underlying data. Percentages are DfE’s own, checked against the underlying rows.</p></div>';
-  out+='<div class="panel"><h3>Rate by year: nine bodies and England</h3><p class="sub">New starts as a share of employee headcount, each year. The nine are the identified public bodies with a DfE return in every year, so the line compares the same bodies across years. Hover over a point for the figures behind it.</p><div class="rate-host"></div><div class="legend"><span><i class="sw" style="background:'+C.ident+'"></i>nine bodies with returns in every year</span><span><i class="sw" style="background:'+C.eng+'"></i>England, all public bodies in scope</span><span>dashed line: 2.3% target</span></div><p class="src">Source: DfE underlying data.</p></div>';
+  out+='<div class="panel"><h3>Rate by year: nine bodies and England</h3><p class="sub">New starts as a share of employee headcount, each year. The nine are the identified public bodies with a DfE return in every year, so the line compares the same bodies across years. Hover over a point for the figures behind it.</p><div class="rate-host"></div><div class="legend"><span><i class="sw" style="background:'+C.afpink+'"></i>nine bodies with returns in every year</span><span><i class="sw" style="background:'+C.eng+'"></i>England, all public bodies in scope</span><span>dashed line: 2.3% target</span></div><p class="src">Source: DfE underlying data.</p></div>';
   out+='<div class="panel"><h3>Tees Valley starts and the identified public bodies</h3><p class="sub">Apprenticeship starts in each year, by where training is delivered (navy), by where the apprentice lives (light navy), and by the identified public bodies as employers (yellow). Residence total for 2017/18 to 2020/21: '+num(D.meta.tees_valley_residence_period_total)+'. The bases differ, and the yellow bars are a floor for the public-sector share, not a proportion of the others.</p><div class="starts-host"></div><div class="legend"><span><i class="sw" style="background:'+C.tees+'"></i>Tees Valley, by delivery</span><span><i class="sw" style="background:'+C.res+'"></i>Tees Valley, by residence</span><span><i class="sw" style="background:'+C.ident+'"></i>identified public bodies</span></div><p class="src">Sources: DfE apprenticeship starts underlying data 2021/22 (delivery and residence, 2018/19 to 2021/22); DfE FE data library, apprenticeship starts since May 2010 (residence, 2017/18); DfE public sector apprenticeship target underlying data 2021/22.</p></div>';
   if(D.school_trusts&&D.school_trusts.length){out+='<div class="panel"><h3>School trusts: Tees Valley footprint</h3><p class="sub">'+esc(D.meta.school_trusts_basis)+' '+esc(trustSummary(D))+'</p><div class="tablewrap">'+trustsTable(D)+'</div><p class="src">Sources: DfE GIAS academy membership file (August 2026); Tees Valley school list (September 2026); DfE apprenticeship target underlying data 2021/22.</p></div>';}
   out+=requests(D);
