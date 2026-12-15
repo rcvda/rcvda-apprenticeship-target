@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- No-data treatment aligned to the Suspensions dashboard house pattern: starts chart draws a faint hollow dashed stub with an em dash for a missing bar (was the word "missing"); year-by-year table shows an em dash for no data and "excluded" (tooltip: DfE excluded this return) for a DfE-excluded return, keeping the two distinct.
+
 ## 0.1.1
 
 - Rate-by-year chart: the nine-bodies line is now Analysis Function dark pink (#801650) instead of brand yellow, which was low-contrast as a thin line on white (DESIGN.md §212).

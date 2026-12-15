@@ -50,8 +50,8 @@ function table(D){
     h+='<tr><th scope="row">'+esc(o.name)+'</th>';
     years.forEach(function(y){
       var r=o.by_year[y];
-      if(r&&r.dfe_status==="Not included"){h+='<td class="num none">excluded by DfE</td>';return;}
-      if(!r||r.pct==null){h+='<td class="num none">missing</td>';return;}
+      if(r&&r.dfe_status==="Not included"){h+='<td class="num none" title="DfE excluded this return \u2014 not counted">excluded</td>';return;}
+      if(!r||r.pct==null){h+='<td class="num none" title="No DfE return">\u2014</td>';return;}
       var sub=(r.starts!=null&&r.headcount_prior!=null)?'<span class="of">'+num(r.starts)+' of '+num(r.headcount_prior)+'</span>':'';
       var eg=D.meta.england_pct_by_year[y];
       var t=' title="'+esc(num(r.starts)+' starts on a prior-year headcount of '+num(r.headcount_prior))+'"';
@@ -59,7 +59,7 @@ function table(D){
     });
     var c=o.cumulative_2017_21;
     var csub=o.cumulative_starts!=null?'<span class="of">'+num(o.cumulative_starts)+' of '+num(o.cumulative_headcount)+'</span>':'';
-    h+='<td class="num rag-'+rag(c,tp,D.meta.england_cumulative_2017_21)+'">'+(c==null?'missing':fmt(c)+csub)+'</td></tr>';
+    h+='<td class="num rag-'+rag(c,tp,D.meta.england_cumulative_2017_21)+'">'+(c==null?'\u2014':fmt(c)+csub)+'</td></tr>';
   });
   var e=D.meta.england_included, ec=D.meta.england_included_cumulative;
   h+='<tr class="bench"><th scope="row">England, all public bodies in scope</th>'+years.map(function(y){var v=D.meta.england_pct_by_year[y], w=e[y];return '<td class="num">'+(v&&v.pct!=null?fmt(v.pct):'–')+(w?'<span class="of">'+num(w.starts)+' of '+num(w.headcount)+'</span>':'')+'</td>';}).join('')+'<td class="num">'+fmt(D.meta.england_cumulative_2017_21)+'<span class="of">'+num(ec.starts)+' of '+num(ec.headcount)+'</span></td></tr>';
@@ -85,7 +85,7 @@ function startsChart(D){
   svg.appendChild(el("line",{x1:L,x2:L,y1:T,y2:T+ph,stroke:C.line}));
   svg.appendChild(el("line",{x1:L,x2:L+pw,y1:T+ph,y2:T+ph,stroke:C.line}));
   function bar(x,v,col,tip){
-    if(v==null){var n=el("text",{x:x+bw/2,y:T+ph-6,"text-anchor":"middle","font-size":"10",fill:C.muted});n.textContent="missing";svg.appendChild(n);return;}
+    if(v==null){var sh=10,ry=T+ph-sh;var hb=el("rect",{x:x,y:ry,width:bw,height:sh,fill:"none",stroke:C.line,"stroke-width":"1","stroke-dasharray":"2 2",rx:"2"});var ht=el("title");ht.textContent=tip;hb.appendChild(ht);svg.appendChild(hb);var n=el("text",{x:x+bw/2,y:ry-4,"text-anchor":"middle","font-size":"10",fill:C.muted});n.textContent="\u2014";svg.appendChild(n);return;}
     var h=ph*(v/max);
     var r=el("rect",{x:x,y:T+ph-h,width:bw,height:h,fill:col,rx:"2"});var tt=el("title");tt.textContent=tip;r.appendChild(tt);svg.appendChild(r);
     var l=el("text",{x:x+bw/2,y:T+ph-h-5,"text-anchor":"middle","font-size":"10","font-weight":"700",fill:C.ink});l.textContent=num(v);svg.appendChild(l);

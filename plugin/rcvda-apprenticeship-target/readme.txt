@@ -2,7 +2,7 @@
 Contributors: RCVDA
 Requires at least: 6.0
 Tested up to: 6.6
-Stable tag: 0.1.1
+Stable tag: 0.1.2
 License: GPLv2 or later
 
 A living dashboard of public sector apprenticeship target achievement for fifteen Tees Valley public bodies, with Tees Valley academy trusts and apprenticeship starts.
@@ -23,6 +23,9 @@ jsDelivr CDN, with a bundled copy inside the plugin as an automatic fallback. No
 [rcvda_apprenticeship_target title="none"]      — suppress the masthead heading
 
 == Changelog ==
+
+= 0.1.2 =
+No-data treatment: the starts chart shows a faint hollow dashed stub with an em dash instead of the word "missing"; the table shows an em dash for no data and "excluded" (with a tooltip) for a DfE-excluded return. Matches the Suspensions dashboard house pattern.
 
 = 0.1.1 =
 Fix: rate-by-year chart — the nine-bodies line is now Analysis Function dark pink instead of brand yellow (low-contrast as a thin line on white); the "Target 2.3%" label no longer overlaps the end-of-line labels.
