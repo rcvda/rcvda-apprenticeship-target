@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Dark-mode support: panels, KPI tiles, tables and RAG cells now follow the page theme via a `[data-theme="dark"]` token block (previously light-only, so the dashboard showed white panels on the dark CLR page). Dark values taken from the suspensions/apprenticeships house CSS; the 2.3% target reference line lightened for dark.
+
 ## 0.1.2
 
 - No-data treatment aligned to the Suspensions dashboard house pattern: starts chart draws a faint hollow dashed stub with an em dash for a missing bar (was the word "missing"); year-by-year table shows an em dash for no data and "excluded" (tooltip: DfE excluded this return) for a DfE-excluded return, keeping the two distinct.
