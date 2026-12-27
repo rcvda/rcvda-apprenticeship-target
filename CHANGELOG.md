@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.8
+
+- The Year by year panel now carries its own prominent key box (cell-colour RAG and the academy-trust footprint dots), so the table is self-explanatory without scrolling up to the chart legend.
+
 ## 0.1.7
 
 - Academy trusts carry a footprint RAG dot (green = all schools in Tees Valley, amber = predominantly here, red = majority outside), on the counted rows and in the coverage note, with a legend.
