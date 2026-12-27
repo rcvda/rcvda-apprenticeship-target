@@ -37,7 +37,9 @@ function kpi(k,v,n){return '<div class="kpi"><div class="k">'+esc(k)+'</div><div
 
 /* Horizontal bar chart of cumulative 2017–21 rates with the 2.3% target line. */
 function cumChart(D){
-  var target=D.meta.target_pct, rows=D.organisations.filter(hasCum).map(function(o){return{label:o.name,v:o.cumulative_2017_21,kind:"org",tip:tipFor(D,o)};});
+  var target=D.meta.target_pct, rows=D.organisations.filter(function(o){return hasCum(o)&&o.sector!=="Academy trust";}).map(function(o){return{label:o.name,v:o.cumulative_2017_21,kind:"org",tip:tipFor(D,o)};});
+  var atr=D.organisations.filter(function(o){return hasCum(o)&&o.sector==="Academy trust";});
+  if(atr.length){var ats=0,ath=0;atr.forEach(function(o){ats+=o.cumulative_starts;ath+=o.cumulative_headcount;});var atp=Math.round(ats/ath*1000)/10;rows.push({label:"Academy trusts (combined)",v:atp,kind:"org",tip:"Academy trusts combined: "+atp.toFixed(1)+"% ("+num(ats)+" starts on "+num(ath)+" headcount across "+atr.length+" trusts in the DfE file). Individual trusts are in the table below."});}
   rows.push({label:"England, all public bodies in scope",v:D.meta.england_cumulative_2017_21,kind:"eng",tip:"England, all public bodies in scope: "+fmt(D.meta.england_cumulative_2017_21)+" (benchmark)"});
   var W=640, LBL=250, PR=56, ROW=28, TOP=10, BOT=34, H=TOP+rows.length*ROW+BOT;
   var max=Math.max(target,Math.max.apply(null,rows.map(function(r){return r.v||0;})))*1.15;
@@ -59,7 +61,8 @@ function cumChart(D){
 function table(D){
   var years=D.meta.years, tp=D.meta.target_pct;
   var h='<table><caption>New apprentice starts as % of prior-year headcount, with starts of headcount beneath</caption><thead><tr><th scope="col">Organisation</th>'+years.map(function(y){return '<th scope="col" class="num">'+esc(y)+'</th>';}).join('')+'<th scope="col" class="num">2017–21 cumulative</th></tr></thead><tbody>';
-  D.organisations.forEach(function(o){
+  var NC=years.length+2;
+  function row(o){
     h+='<tr><th scope="row">'+esc(o.name)+'</th>';
     years.forEach(function(y){
       var r=o.by_year[y];
@@ -73,7 +76,16 @@ function table(D){
     var c=o.cumulative_2017_21;
     var csub=o.cumulative_starts!=null?'<span class="of">'+num(o.cumulative_starts)+' of '+num(o.cumulative_headcount)+'</span>':'';
     h+='<td class="num rag-'+rag(c,tp,D.meta.england_cumulative_2017_21)+'">'+(c==null?'\u2014':fmt(c)+csub)+'</td></tr>';
-  });
+  }
+  D.organisations.filter(function(o){return o.sector!=="Academy trust";}).forEach(row);
+  var trusts=D.organisations.filter(function(o){return o.sector==="Academy trust";});
+  if(trusts.length){
+    h+='<tr class="grp"><th colspan="'+NC+'" scope="colgroup">Academy trusts (schools)</th></tr>';
+    trusts.forEach(row);
+    var ats=years.map(function(y){var s=0,p=0,n=0;trusts.forEach(function(o){var r=o.by_year[y];if(r&&r.dfe_status!=="Not included"&&r.starts!=null&&r.headcount_prior!=null){s+=r.starts;p+=r.headcount_prior;n++;}});return{s:s,p:p,n:n};});
+    var acs=0,acp=0,acn=0;trusts.forEach(function(o){if(o.cumulative_starts!=null){acs+=o.cumulative_starts;acp+=o.cumulative_headcount;acn++;}});
+    h+='<tr class="bench sectot"><th scope="row">Academy trusts, total</th>'+ats.map(function(a){return '<td class="num">'+(a.n?fmt(a.s/a.p*100)+'<span class="of">'+num(a.s)+' of '+num(a.p)+' ('+a.n+')</span>':'\u2014')+'</td>';}).join('')+'<td class="num">'+(acn?fmt(acs/acp*100)+'<span class="of">'+num(acs)+' of '+num(acp)+' ('+acn+')</span>':'\u2014')+'</td></tr>';
+  }
   var e=D.meta.england_included, ec=D.meta.england_included_cumulative;
   h+='<tr class="bench"><th scope="row">England, all public bodies in scope</th>'+years.map(function(y){var v=D.meta.england_pct_by_year[y], w=e[y];return '<td class="num">'+(v&&v.pct!=null?fmt(v.pct):'–')+(w?'<span class="of">'+num(w.starts)+' of '+num(w.headcount)+'</span>':'')+'</td>';}).join('')+'<td class="num">'+fmt(D.meta.england_cumulative_2017_21)+'<span class="of">'+num(ec.starts)+' of '+num(ec.headcount)+'</span></td></tr>';
   var t=annualTotals(D), ct=cumTotals(D);
@@ -165,6 +177,12 @@ function trustsTable(D){
   return h+'</tbody></table>';
 }
 
+function coverageNote(D){
+  var out=D.school_trusts.filter(function(t){return t.dfe_status!=="In DfE 2021/22 file";});
+  var inc=D.school_trusts.length-out.length;
+  var names=out.map(function(t){return esc(t.name);}).sort().join(", ");
+  return '<p class="sub">'+inc+' academy trusts with open Tees Valley schools are in the DfE 2021/22 public sector file and counted in the figures above. '+out.length+' more are not in that file, so DfE holds no apprenticeship figure for them (most fall below the 250-staff threshold or are not separately returned): '+names+'.</p>';
+}
 function render(host,D){
   applyTheme(host);
   var title=host.getAttribute("data-title")||"";
@@ -176,12 +194,12 @@ function render(host,D){
   if(title) out+='<h1>'+esc(title)+'</h1>';
   out+='<p class="lede">New apprenticeship starts as a share of headcount, 2017/18 to 2021/22. The target was 2.3% of staff as new apprentice starts. Data: DfE.</p>';
   out+='<div class="status" data-status>Loading data…</div>';
-  out+='<div class="kpis">'+kpi("Bodies with DfE figures",withData+' of '+D.organisations.length,"anchor institutions in the DfE data")+kpi("At or above 2.3%, 2017–21",met+' of '+cum.length,"bodies with a cumulative rate")+kpi("England, 2017–21",fmt(D.meta.england_cumulative_2017_21),"all public bodies in scope")+kpi("New starts, 2017–21",num(ct.s),ct.n+" identified bodies with DfE period figures (not a Tees total)")+'</div>';
+  out+='<div class="kpis">'+kpi("Bodies with DfE figures",withData+' of '+D.organisations.length,"public bodies in the DfE data")+kpi("At or above 2.3%, 2017–21",met+' of '+cum.length,"bodies with a cumulative rate")+kpi("England, 2017–21",fmt(D.meta.england_cumulative_2017_21),"all public bodies in scope")+kpi("New starts, 2017–21",num(ct.s),ct.n+" identified bodies with DfE period figures (not a Tees total)")+'</div>';
   out+='<div class="panel"><h3>Cumulative rate, 2017–21</h3><p class="sub">DfE’s rate for the target period, 1 April 2017 to 31 March 2021, against the 2.3% target.</p><div class="chart-host">'+'</div><div class="legend"><span><i class="sw" style="background:'+C.green+'"></i>green: at or above 2.3%</span><span><i class="sw" style="background:'+C.amber+'"></i>amber: below 2.3%, at or above England</span><span><i class="sw" style="background:'+C.red+'"></i>red: below England</span><span><i class="sw" style="background:'+C.eng+'"></i>England</span></div><p class="src">Source: <a href="'+esc(D.meta.source_url)+'" target="_blank" rel="noopener">DfE, Apprenticeships and traineeships 2021/22</a>.</p></div>';
   out+='<div class="panel"><h3>Year by year</h3><p class="sub">'+esc(D.meta.method)+' Cells are coloured green, amber or red by the same rule as the chart, using the England rate for the same year (or for 2017–21 in the cumulative column).</p><div class="tablewrap">'+table(D)+'</div><p class="src">Source: DfE underlying data. Percentages are DfE’s own, checked against the underlying rows.</p></div>';
   out+='<div class="panel"><h3>Rate by year: nine bodies and England</h3><p class="sub">New starts as a share of employee headcount, each year. The nine are the identified public bodies with a DfE return in every year, so the line compares the same bodies across years. Hover over a point for the figures behind it.</p><div class="rate-host"></div><div class="legend"><span><i class="sw" style="background:'+C.afpink+'"></i>nine bodies with returns in every year</span><span><i class="sw" style="background:'+C.eng+'"></i>England, all public bodies in scope</span><span>dashed line: 2.3% target</span></div><p class="src">Source: DfE underlying data.</p></div>';
   out+='<div class="panel"><h3>Tees Valley starts and the identified public bodies</h3><p class="sub">Apprenticeship starts in each year, by where training is delivered (navy), by where the apprentice lives (light navy), and by the identified public bodies as employers (yellow). Residence total for 2017/18 to 2020/21: '+num(D.meta.tees_valley_residence_period_total)+'. The bases differ, and the yellow bars are a floor for the public-sector share, not a proportion of the others.</p><div class="starts-host"></div><div class="legend"><span><i class="sw" style="background:'+C.tees+'"></i>Tees Valley, by delivery</span><span><i class="sw" style="background:'+C.res+'"></i>Tees Valley, by residence</span><span><i class="sw" style="background:'+C.ident+'"></i>identified public bodies</span></div><p class="src">Sources: DfE apprenticeship starts underlying data 2021/22 (delivery and residence, 2018/19 to 2021/22); DfE FE data library, apprenticeship starts since May 2010 (residence, 2017/18); DfE public sector apprenticeship target underlying data 2021/22.</p></div>';
-  if(D.school_trusts&&D.school_trusts.length){out+='<div class="panel"><h3>School trusts: Tees Valley footprint</h3><p class="sub">'+esc(D.meta.school_trusts_basis)+' '+esc(trustSummary(D))+'</p><div class="tablewrap">'+trustsTable(D)+'</div><p class="src">Sources: DfE GIAS academy membership file (August 2026); Tees Valley school list (September 2026); DfE apprenticeship target underlying data 2021/22.</p></div>';}
+  if(D.school_trusts&&D.school_trusts.length){out+='<div class="panel"><h3>Academy trusts: counting and coverage</h3><p class="sub">'+esc(D.meta.academy_trusts_basis)+'</p>'+coverageNote(D)+'<p class="src">Sources: DfE public sector apprenticeships target underlying data 2021/22; DfE GIAS academy membership file (August 2026); Tees Valley school list (September 2026).</p></div>';}
   out+=requests(D);
   out+='<div class="panel"><h3>Notes on the figures</h3>'+notes(D)+'</div>';
   host.innerHTML=out;

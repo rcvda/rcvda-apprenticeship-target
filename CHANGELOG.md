@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5
+
+- Count academy trusts as the public bodies they are. The 23 Tees Valley academy trusts in the DfE 2021/22 public sector file are now folded into the counted bodies (18 with a 2017-21 cumulative rate), shown as their own "Academy trusts (schools)" block with a subtotal in the table and an aggregate bar in the cumulative chart (combined 0.9%, well below the 2.3% target). The old footprint table is replaced by a coverage note for the 20 trusts not in the DfE file. Figures pulled from DfE underlying-app-pubsec-organisations-2022 and verified against source. New-starts total 2017-21 rises 3,674 to 4,063.
+
 ## 0.1.4
 
 - Dark-mode correctness: chart text, axis labels and the "Target 2.3%" titles were painted with a fixed dark ink and vanished on the dark page. The chart JS now reads the theme CSS tokens and uses the DESIGN.md dark-mode colour variants (AF dark pink #CC5E8F, AF dark grey #BFBFBF, Tees Valley navy #7D8CC0, England #C8CED6), matching the family dashboards, and re-renders on a live theme toggle. RAG table cells revert to the standard light badge (lighter fill, dark text) instead of the over-saturated inverted fills shipped in 0.1.3.
