@@ -77,15 +77,22 @@ function table(D){
     var csub=o.cumulative_starts!=null?'<span class="of">'+num(o.cumulative_starts)+' of '+num(o.cumulative_headcount)+'</span>':'';
     h+='<td class="num rag-'+rag(c,tp,D.meta.england_cumulative_2017_21)+'">'+(c==null?'\u2014':fmt(c)+csub)+'</td></tr>';
   }
-  D.organisations.filter(function(o){return o.sector!=="Academy trust";}).forEach(row);
-  var trusts=D.organisations.filter(function(o){return o.sector==="Academy trust";});
-  if(trusts.length){
-    h+='<tr class="grp"><th colspan="'+NC+'" scope="colgroup">Academy trusts (schools)</th></tr>';
-    trusts.forEach(row);
-    var ats=years.map(function(y){var s=0,p=0,n=0;trusts.forEach(function(o){var r=o.by_year[y];if(r&&r.dfe_status!=="Not included"&&r.starts!=null&&r.headcount_prior!=null){s+=r.starts;p+=r.headcount_prior;n++;}});return{s:s,p:p,n:n};});
-    var acs=0,acp=0,acn=0;trusts.forEach(function(o){if(o.cumulative_starts!=null){acs+=o.cumulative_starts;acp+=o.cumulative_headcount;acn++;}});
-    h+='<tr class="bench sectot"><th scope="row">Academy trusts, total</th>'+ats.map(function(a){return '<td class="num">'+(a.n?fmt(a.s/a.p*100)+'<span class="of">'+num(a.s)+' of '+num(a.p)+' ('+a.n+')</span>':'\u2014')+'</td>';}).join('')+'<td class="num">'+(acn?fmt(acs/acp*100)+'<span class="of">'+num(acs)+' of '+num(acp)+' ('+acn+')</span>':'\u2014')+'</td></tr>';
+  var GRP=[{l:"Local authorities",t:"Local authorities",s:["Local authority"]},{l:"Combined authority",t:"Combined authority",s:["Combined authority"]},{l:"Health",t:"Health",s:["NHS","NHS (clinical commissioning group)"]},{l:"University",t:"University",s:["University"]},{l:"Emergency services",t:"Emergency services",s:["Fire and rescue","Police"]},{l:"Academy trusts (schools)",t:"Academy trusts",s:["Academy trust"]}];
+  function subtotal(label,m){
+    var sy=years.map(function(y){var s=0,p=0,n=0;m.forEach(function(o){var r=o.by_year[y];if(r&&r.dfe_status!=="Not included"&&r.starts!=null&&r.headcount_prior!=null){s+=r.starts;p+=r.headcount_prior;n++;}});return{s:s,p:p,n:n};});
+    var cs=0,cp=0,cn=0;m.forEach(function(o){if(o.cumulative_starts!=null){cs+=o.cumulative_starts;cp+=o.cumulative_headcount;cn++;}});
+    h+='<tr class="bench sectot"><th scope="row">'+esc(label)+', total</th>'+sy.map(function(a){return '<td class="num">'+(a.n?fmt(a.s/a.p*100)+'<span class="of">'+num(a.s)+' of '+num(a.p)+' ('+a.n+')</span>':'\u2014')+'</td>';}).join('')+'<td class="num">'+(cn?fmt(cs/cp*100)+'<span class="of">'+num(cs)+' of '+num(cp)+' ('+cn+')</span>':'\u2014')+'</td></tr>';
   }
+  var seen={};
+  GRP.forEach(function(g){
+    var m=D.organisations.filter(function(o){return g.s.indexOf(o.sector)>=0;});
+    if(!m.length)return;
+    h+='<tr class="grp"><th colspan="'+NC+'" scope="colgroup">'+esc(g.l)+'</th></tr>';
+    m.forEach(function(o){seen[o.id]=1;row(o);});
+    subtotal(g.t,m);
+  });
+  var rest=D.organisations.filter(function(o){return !seen[o.id];});
+  if(rest.length){h+='<tr class="grp"><th colspan="'+NC+'" scope="colgroup">Other public bodies</th></tr>';rest.forEach(function(o){row(o);});subtotal("Other public bodies",rest);}
   var e=D.meta.england_included, ec=D.meta.england_included_cumulative;
   h+='<tr class="bench"><th scope="row">England, all public bodies in scope</th>'+years.map(function(y){var v=D.meta.england_pct_by_year[y], w=e[y];return '<td class="num">'+(v&&v.pct!=null?fmt(v.pct):'–')+(w?'<span class="of">'+num(w.starts)+' of '+num(w.headcount)+'</span>':'')+'</td>';}).join('')+'<td class="num">'+fmt(D.meta.england_cumulative_2017_21)+'<span class="of">'+num(ec.starts)+' of '+num(ec.headcount)+'</span></td></tr>';
   var t=annualTotals(D), ct=cumTotals(D);

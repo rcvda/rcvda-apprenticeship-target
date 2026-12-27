@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.6
+
+- Dark mode now also carries the `@media (prefers-color-scheme:dark)` fallback (`html:not([data-theme])`) that the sibling dashboards use, so it matches the family standard even when no explicit theme is set.
+- The year-by-year table is now grouped by sector — local authorities, combined authority, health, university, emergency services, and academy trusts — each with a group header and a subtotal row. Builds on the academy-trusts block from 0.1.5 so every sector is totalled.
+
 ## 0.1.5
 
 - Count academy trusts as the public bodies they are. The 23 Tees Valley academy trusts in the DfE 2021/22 public sector file are now folded into the counted bodies (18 with a 2017-21 cumulative rate), shown as their own "Academy trusts (schools)" block with a subtotal in the table and an aggregate bar in the cumulative chart (combined 0.9%, well below the 2.3% target). The old footprint table is replaced by a coverage note for the 20 trusts not in the DfE file. Figures pulled from DfE underlying-app-pubsec-organisations-2022 and verified against source. New-starts total 2017-21 rises 3,674 to 4,063.
