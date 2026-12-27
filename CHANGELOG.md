@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.9
+
+- Footprint RAG now applies to every counted body, not just academy trusts: three anchor bodies that span beyond Tees Valley are marked — Tees Esk and Wear Valleys NHS FT (red), County Durham & Darlington NHS FT and Fire & Rescue (amber) — the rest green. Each institution carries a stored footprint classification; the key is relabelled "Footprint".
+
 ## 0.1.8
 
 - The Year by year panel now carries its own prominent key box (cell-colour RAG and the academy-trust footprint dots), so the table is self-explanatory without scrolling up to the chart legend.
