@@ -5,6 +5,19 @@
 "use strict";
 var NS="http://www.w3.org/2000/svg";
 var C={res:"#5A6BA8",tees:"#2A3B72",ident:"#f29f05",blue:"#12436d",afpink:"#801650",green:"#2e8b57",amber:"#f0a500",red:"#d64541",none:"#8492a8",eng:"#8492a8",target:"#3d3d3d",ink:"#0e1f40",muted:"#5a6b86",line:"#d9e0ea"};
+/* Dark-mode variants from DESIGN.md: AF dark pink #CC5E8F, AF dark grey #BFBFBF,
+   Tees Valley navy dark #7D8CC0, England benchmark dark #C8CED6. UI text/line/panel
+   come from the theme CSS tokens so they track the page, like the family dashboards. */
+var CD={afpink:"#CC5E8F",target:"#BFBFBF",tees:"#7D8CC0",eng:"#C8CED6",none:"#C8CED6"};
+function dark(){var t=document.documentElement.getAttribute("data-theme");if(t)return t==="dark";return !!(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches);}
+function applyTheme(host){
+  var cs=getComputedStyle(host),d=dark();
+  function g(n,f){return (cs.getPropertyValue(n)||"").trim()||f;}
+  C.ink=g("--n-ink","#0e1f40"); C.muted=g("--n-muted","#5a6b86"); C.line=g("--n-line","#d9e0ea");
+  C.afpink=d?CD.afpink:"#801650"; C.target=d?CD.target:"#3d3d3d";
+  C.tees=d?CD.tees:"#2A3B72"; C.eng=d?CD.eng:"#8492a8"; C.none=d?CD.none:"#8492a8";
+  C.halo=d?g("--n-panel","#111b2b"):"#ffffff";
+}
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function yearOk(r){return !!r&&r.dfe_status!=="Not included"&&r.starts!=null&&r.headcount_prior!=null;}
@@ -34,7 +47,7 @@ function cumChart(D){
     var y=TOP+i*ROW, col=r.kind==="eng"?C.eng:C[rag(r.v,target,D.meta.england_cumulative_2017_21)];
     var t=el("text",{x:LBL-8,y:y+ROW*0.62,"text-anchor":"end","font-size":"12",fill:C.ink});t.textContent=shortLabel(r.label);svg.appendChild(t);
     var bar=el("rect",{x:LBL,y:y+6,width:Math.max(1,x(r.v)-LBL),height:ROW-12,fill:col,rx:"2"});var tt=el("title");tt.textContent=r.tip;bar.appendChild(tt);svg.appendChild(bar);
-    var v=el("text",{x:x(r.v)+6,y:y+ROW*0.62,"font-size":"12","font-weight":"700",fill:C.ink,"paint-order":"stroke","stroke":"#ffffff","stroke-width":"4"});v.textContent=fmt(r.v);svg.appendChild(v);
+    var v=el("text",{x:x(r.v)+6,y:y+ROW*0.62,"font-size":"12","font-weight":"700",fill:C.ink,"paint-order":"stroke","stroke":C.halo,"stroke-width":"4"});v.textContent=fmt(r.v);svg.appendChild(v);
   });
   var tx=x(target), ty1=TOP-4, ty2=TOP+rows.length*ROW;
   svg.appendChild(el("line",{x1:tx,x2:tx,y1:ty1,y2:ty2,stroke:C.target,"stroke-width":"1.5","stroke-dasharray":"5 4"}));
@@ -153,6 +166,7 @@ function trustsTable(D){
 }
 
 function render(host,D){
+  applyTheme(host);
   var title=host.getAttribute("data-title")||"";
   var withData=D.organisations.filter(hasAny).length;
   var cum=D.organisations.filter(hasCum);
@@ -176,6 +190,8 @@ function render(host,D){
   host.querySelector(".starts-host").appendChild(startsChart(D));
   var st=host.querySelector("[data-status]");
   st.textContent=host.getAttribute("data-live")==="1"?"Live data from the published repo.":"Showing the copy bundled with this plugin.";
+  host._D=D;
+  if(!host._themeObs){host._themeObs=new MutationObserver(function(){if(host._D)render(host,host._D);});host._themeObs.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});}
 }
 
 function load(host){

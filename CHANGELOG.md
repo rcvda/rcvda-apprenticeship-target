@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- Dark-mode correctness: chart text, axis labels and the "Target 2.3%" titles were painted with a fixed dark ink and vanished on the dark page. The chart JS now reads the theme CSS tokens and uses the DESIGN.md dark-mode colour variants (AF dark pink #CC5E8F, AF dark grey #BFBFBF, Tees Valley navy #7D8CC0, England #C8CED6), matching the family dashboards, and re-renders on a live theme toggle. RAG table cells revert to the standard light badge (lighter fill, dark text) instead of the over-saturated inverted fills shipped in 0.1.3.
+
 ## 0.1.3
 
 - Dark-mode support: panels, KPI tiles, tables and RAG cells now follow the page theme via a `[data-theme="dark"]` token block (previously light-only, so the dashboard showed white panels on the dark CLR page). Dark values taken from the suspensions/apprenticeships house CSS; the 2.3% target reference line lightened for dark.

@@ -49,9 +49,7 @@
 .rcvda-at .err{color:var(--af-orange);font-weight:700}
 
 [data-theme="dark"] .rcvda-at{
-  --n-ink:#e8eef6; --n-muted:#aebfd6; --n-line:#2a3647; --n-panel:#111b2b; --n-target:#c3ccd9;
+  --n-ink:#e8eef6; --n-muted:#aebfd6; --n-line:#2a3647; --n-panel:#111b2b;
 }
-[data-theme="dark"] .rcvda-at .rag-green{color:#8fe3ab;background:#12331e}
-[data-theme="dark"] .rcvda-at .rag-amber{color:#f0cf7a;background:#39300f}
-[data-theme="dark"] .rcvda-at .rag-red{color:#f2a39b;background:#3a1715}
+[data-theme="dark"] .rcvda-at td.rag-green,[data-theme="dark"] .rcvda-at td.rag-amber,[data-theme="dark"] .rcvda-at td.rag-red{--n-muted:#5a6b86}
 [data-theme="dark"] .rcvda-at tr.bench td,[data-theme="dark"] .rcvda-at tr.bench th{background:#16233a}
