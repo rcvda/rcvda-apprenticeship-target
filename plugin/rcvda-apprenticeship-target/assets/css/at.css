@@ -31,6 +31,11 @@
 .rcvda-at .legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:9px;font-size:11.5px;color:var(--n-muted)}
 .rcvda-at .legend span{display:inline-flex;align-items:center;gap:6px}
 .rcvda-at .sw{display:inline-block;width:11px;height:11px;border-radius:2px}
+.rcvda-at .fp{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:baseline}
+.rcvda-at .fp-green{background:#2e8b57}
+.rcvda-at .fp-amber{background:#f0a500}
+.rcvda-at .fp-red{background:#d64541}
+.rcvda-at .legend .fp{margin-right:6px}
 .rcvda-at .tablewrap{overflow-x:auto}
 .rcvda-at table{width:100%;min-width:720px;border-collapse:collapse;font-size:13px}
 .rcvda-at caption{text-align:left;font-weight:700;padding:0 0 8px}

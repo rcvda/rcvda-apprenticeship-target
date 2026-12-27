@@ -4,6 +4,7 @@
 
 - Dark mode now also carries the `@media (prefers-color-scheme:dark)` fallback (`html:not([data-theme])`) that the sibling dashboards use, so it matches the family standard even when no explicit theme is set.
 - The year-by-year table is now grouped by sector — local authorities, combined authority, health, university, emergency services, and academy trusts — each with a group header and a subtotal row. Builds on the academy-trusts block from 0.1.5 so every sector is totalled.
+- Academy trusts carry a footprint RAG dot (green = all schools in Tees Valley, amber = predominantly here, red = majority outside), on the counted rows and in the coverage note, with a legend.
 
 ## 0.1.5
 

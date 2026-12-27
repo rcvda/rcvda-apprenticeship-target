@@ -63,7 +63,7 @@ function table(D){
   var h='<table><caption>New apprentice starts as % of prior-year headcount, with starts of headcount beneath</caption><thead><tr><th scope="col">Organisation</th>'+years.map(function(y){return '<th scope="col" class="num">'+esc(y)+'</th>';}).join('')+'<th scope="col" class="num">2017–21 cumulative</th></tr></thead><tbody>';
   var NC=years.length+2;
   function row(o){
-    h+='<tr><th scope="row">'+esc(o.name)+'</th>';
+    h+='<tr><th scope="row">'+(o.sector==="Academy trust"?fpDot(D,o.name):'')+esc(o.name)+'</th>';
     years.forEach(function(y){
       var r=o.by_year[y];
       if(r&&r.dfe_status==="Not included"){h+='<td class="num none" title="DfE excluded this return \u2014 not counted">excluded</td>';return;}
@@ -184,11 +184,16 @@ function trustsTable(D){
   return h+'</tbody></table>';
 }
 
+function fpClass(D,name){for(var i=0;i<D.school_trusts.length;i++){if(D.school_trusts[i].name===name){var o=D.school_trusts[i].open_outside_tees||0,t=D.school_trusts[i].tees_open_schools||0;return o===0?"green":(o>t?"red":"amber");}}return null;}
+var FPLAB={green:"Entirely in Tees Valley",amber:"Predominantly Tees Valley (some schools outside)",red:"Majority of schools outside Tees Valley"};
+function fpDot(D,name){var c=fpClass(D,name);return c?'<span class="fp fp-'+c+'" title="'+FPLAB[c]+'"></span>':'';}
 function coverageNote(D){
   var out=D.school_trusts.filter(function(t){return t.dfe_status!=="In DfE 2021/22 file";});
   var inc=D.school_trusts.length-out.length;
-  var names=out.map(function(t){return esc(t.name);}).sort().join(", ");
-  return '<p class="sub">'+inc+' academy trusts with open Tees Valley schools are in the DfE 2021/22 public sector file and counted in the figures above. '+out.length+' more are not in that file, so DfE holds no apprenticeship figure for them (most fall below the 250-staff threshold or are not separately returned): '+names+'.</p>';
+  out.sort(function(a,b){return a.name<b.name?-1:1;});
+  var names=out.map(function(t){return fpDot(D,t.name)+esc(t.name);}).join(", ");
+  var legend='<p class="legend"><span><i class="fp fp-green"></i>entirely in Tees Valley</span><span><i class="fp fp-amber"></i>predominantly here</span><span><i class="fp fp-red"></i>majority of schools outside</span></p>';
+  return '<p class="sub">'+inc+' academy trusts with open Tees Valley schools are in the DfE 2021/22 public sector file and counted in the figures above. '+out.length+' more are not in that file, so DfE holds no apprenticeship figure for them (most fall below the 250-staff threshold or are not separately returned): '+names+'.</p>'+legend;
 }
 function render(host,D){
   applyTheme(host);
